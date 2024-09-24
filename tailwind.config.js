@@ -1,0 +1,23 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./index.html"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+module.exports = {
+  theme: {
+      extend: {
+          colors: {
+              customGray: '#babfc4',
+              customPrimary: '#004ca8',
+              customSecondary: '#3e78b1',
+              customAccent: '#443dff',
+          },
+      },
+  },
+  variants: {},
+  plugins: [],
+}
