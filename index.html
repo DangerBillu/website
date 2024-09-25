@@ -5,29 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arnav</title>
     <link rel="stylesheet" href="output.css">
-
-    <style>
-        @keyframes wave {
-            50% {transform: rotate(30deg);}
-        }
-
-        .wave-animation {
-            animation: wave 1s ease-in-out infinite;
-        }
-    </style>
-
 </head>
 <body style="background-color: #07070A;">
+    
     <div class = "p-60 text-customGray">
         <p class = "text-5xl">Hi! <span class="wave-animation">👋</span></p>
         <br>
         <div class="leading-relaxed text-3xl">
             <p>I'm Arnav, a high school student at Amity International School, with a passion for Web and App Development. Feel free to explore my 
-                <a href="#" class="rounded-2xl pb-2 px-2 pt-0.35 bg-customPrimary">projects</a> 
+                <a href="#" class="projects rounded-2xl pb-2 px-2 pt-0.35 bg-customPrimary">projects</a> 
                 and check out my 
                 <a href="#" class="rounded-2xl pb-2 pt-0.35 px-2 bg-customPrimary">resume!</a>
             </p>
         </div>
     </div>
+
+
+<script src="gsap.min.js"></script>
+<script>
+    
+    
+    gsap.from(".projects", {
+        duration: 1,
+        opacity: 0,
+        y: -50,
+        stagger: 0.2,
+        ease: "power2.out"
+    });
+
+    gsap.from(".wave-animation", {
+        duration: 1,
+        opacity: 0,
+        y: -50,
+        stagger: 0.2,
+        ease: "power2.out"
+    });
+
+    gsap.from(".text-5xl", {
+        duration: 1,
+        opacity: 0,
+        y: -50,
+        stagger: 0.2,
+        ease: "power2.out"
+    });
+</script>
+
 </body>
 </html>
