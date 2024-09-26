@@ -12,9 +12,10 @@ module.exports = {
       extend: {
           colors: {
               customGray: '#babfc4',
-              customPrimary: '#004ca8',
+              customPrimary: '#004ca8', 
               customSecondary: '#3e78b1',
               customAccent: '#443dff',
+              customBg: '#f8f8f8',
           },
       },
   },
