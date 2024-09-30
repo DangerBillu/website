@@ -179,7 +179,7 @@
 </head>
 
 <body class="bg-[#ffffff]">
-    <a href="index.html "><div class="btn m-2 w-[129px]">Home 🏠</div></a>
+    <a href="index.html "><div class="btn m-2 w-[132px]">Home 🏠</div></a>
     <div class="w-full max-w-screen-xl bg-[#07070AE3] rounded-3xl pt-5 m-16 mt-5 ml-24 p-7">
         <h1 class="projects-heading text-6xl tracking-normal">Projects</h1>
         <br>
@@ -248,6 +248,25 @@
                     toggleActions: 'play none none reverse', // Play animation on scroll down, reverse on scroll up
                 },
             });
+        });
+        const themeSwitch = document.getElementById('theme-switch');
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark');
+            themeSwitch.checked = true;
+        } else {
+            document.body.classList.remove('dark');
+            themeSwitch.checked = false;
+        }
+
+        themeSwitch.addEventListener('change', () => {
+            if (themeSwitch.checked) {
+                document.body.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            }
         });
     </script>
 </body>
