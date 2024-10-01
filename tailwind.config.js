@@ -22,3 +22,16 @@ module.exports = {
   variants: {},
   plugins: [],
 }
+
+module.exports = {
+  theme: {
+    extend: {
+      writingMode: {
+        'vertical-rl': 'vertical-rl',
+        'vertical-lr': 'vertical-lr',
+      },
+    },
+  },
+  variants: {},
+  plugins: [],
+}

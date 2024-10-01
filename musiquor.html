@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musiqor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .dot {
+      height: 10px;
+      width: 10px;
+      background-color: black;
+      border-radius: 50%;
+    }
+    .btn {
+      padding: 1.1em 2em;
+      background: none;
+      border: 2px solid #fff;
+      font-size: 15px;
+      color: #131313;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      border-radius: 12px;
+      background-color: #ecd448;
+      font-weight: bolder;
+      box-shadow: 0 2px 0 2px #000;
+    }
+    .btn:before {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 120%;
+      background-color: #ff6700;
+      top: 50%;
+      transform: skewX(30deg) translate(-150%, -50%);
+      transition: all 0.5s;
+    }
+    .btn:hover {
+      background-color: #4cc9f0;
+      color: #fff;
+      box-shadow: 0 2px 0 2px #0d3b66;
+    }
+    .btn:hover::before {
+      transform: skewX(30deg) translate(150%, -50%);
+      transition-delay: 0.1s;
+    }
+    .btn:active {
+      transform: scale(0.9);
+    }
+    .list {
+      columns: 3;
+      margin: 20px;
+    }
+    .list img {
+      width: 100%;
+      margin-bottom: 10px;
+      height: auto; /* Maintain aspect ratio */
+    }
+  </style>
+</head>
+<body class="bg-blue-100 h-screen flex items-center justify-center relative">
+  <a href="index.html">
+    <div class="btn m-2 w-[132px] absolute top-4 left-4">Home 🏠</div>
+  </a>
+  <!-- Sidebar Container -->
+  <div class="fixed bg-slate-200 mx-3 border-x-black border-x-2 top-0 border-4 right-0 h-full w-15px flex flex-col items-center justify-between py-10 space-y-6">
+    <!-- Menu Item 1 -->
+    <div id="menu1" class="menu-item h-12 w-12 rounded-full flex items-center justify-center cursor-pointer">
+      <span class="writing-mode-vertical-rl rotate-90 text-black font-mono font-bold">Overview</span>
+    </div>
+    <!-- Dot between items -->
+    <div class="dot"></div>
+    <!-- Menu Item 2 -->
+    <div id="menu3" class="menu-item h-12 w-12 rounded-full flex items-center justify-center cursor-pointer">
+      <span class="writing-mode-vertical-rl rotate-90 text-black font-mono font-bold">Mockups</span>
+    </div>
+    <!-- Dot between items -->
+    <div class="dot"></div>
+    <!-- Menu Item 3 -->
+    <div id="menu4" class="menu-item h-12 w-12 rounded-full flex items-center justify-center cursor-pointer">
+      <span class="writing-mode-vertical-rl rotate-90 text-black font-mono font-bold">Branding</span>
+    </div>
+  </div>
+
+  <section id="section1" class="h-screen">
+    <!-- Main Content to Scroll -->
+    <div id="content" class="px-10 space-y-10 h-full">
+      <section class="h-screen pr-24 pt-20"> <!-- Added pt-20 to create space -->
+        <div class="max-w-full p-5">
+          <!-- Grid Layout -->
+          <div class="grid grid-cols-4 gap-3">
+            <!-- Title -->
+            <div class="col-span-4 bg-[#222122] rounded-3xl p-6 pt-4 flex items-center justify-start">
+              <h1 class="text-7xl text-[#EBF29C] font-sans font-bold">MUSIQUOR</h1>
+            </div>
+            <!-- Small square box -->
+            <div class="bg-[#222122] rounded-3xl items-center justify-center p-6 col-span-1">
+              <div class="flex justify-center items-center h-full">
+                <img src="https://via.placeholder.com/150" alt="Placeholder image">
+              </div>
+            </div>
+            <!-- Description Box -->
+            <div class="bg-[#222122] text-[#dbddd0] h-64 font-sans rounded-3xl px-5 py-10 pt-4 col-span-3">
+              <p class="text-[20px] font-mono py-6 ml-3 font-normal">
+                Making collaborations, learning, and connecting with the musical coterie, effortless and tranquill. Musiqor is a space which assists in introducing endless opportunities to musicians with different experiences. With the help of Musiqor connecting with individual artists along with record labels is now undemanding. It’s user-friendly UI succeeds in the app being simple to use yet intuitive and visually pleasing.
+              </p>
+            </div>
+            <!-- Additional Features Box -->
+            <div class="col-span-4 h-64 bg-[#222122] text-[#EBF29C] rounded-3xl p-6 flex items-center justify-center">
+              <h1 class="text-7xl text-center">"slogan"</h1>
+            </div>            
+          </div>
+        </div>
+      </section>
+
+      <section id="section3" class="h-screen">
+        <!-- Main Content to Scroll -->
+        <div id="content" class="px-10 space-y-10 h-full">
+          <section class="h-screen pr-24 pt-20"> <!-- Added pt-20 to create space -->
+            <div class="max-w-full p-5">
+              <!-- Grid Layout -->
+              <div class="grid grid-cols-4 gap-3">
+                <!-- Title -->
+                <div class="col-span-4 bg-[#222122] rounded-3xl p-6 pt-4 flex items-center justify-start">
+                  <h1 class="text-7xl text-[#EBF29C] font-sans font-bold">MUSIQUOR</h1>
+                </div>
+                <!-- Small square box -->
+                <div class="bg-[#222122] rounded-3xl items-center justify-center p-6 col-span-1">
+                  <div class="flex justify-center items-center h-full">
+                    <img src="https://via.placeholder.com/150" alt="Placeholder image">
+                  </div>
+                </div>
+                <!-- Description Box -->
+                <div class="bg-[#222122] text-[#dbddd0] h-64 font-sans rounded-3xl px-5 py-10 pt-4 col-span-3">
+                  <p class="text-[20px] font-mono py-6 ml-3 font-normal">
+                    Making collaborations, learning, and connecting with the musical coterie, effortless and tranquill. Musiqor is a space which assists in introducing endless opportunities to musicians with different experiences. With the help of Musiqor connecting with individual artists along with record labels is now undemanding. It’s user-friendly UI succeeds in the app being simple to use yet intuitive and visually pleasing.
+                  </p>
+                </div>
+                <!-- Additional Features Box -->
+                <div class="col-span-4 h-64 bg-[#222122] text-[#EBF29C] rounded-3xl p-6 flex items-center justify-center">
+                  <h1 class="text-7xl text-center">"slogan"</h1>
+                </div>            
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="section4" class="h-screen p-5">
+        <div class="text-center mb-10">
+          <h2 class="text-4xl font-bold text-[#222122]">Branding</h2>
+        </div>
+        <div class="list grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <img src="musbrand/jake_hill.png" alt="Jake Hill">
+          <img src="musbrand/joji3.png" alt="Joji">
+          <img src="musbrand/kbri.png" alt="Kbri">
+          <img src="musbrand/unknown.png" alt="Unknown 1">
+          <img src="musbrand/unknown1.png" alt="Unknown 2">
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <script>
+    // JavaScript for smooth scroll on click
+    document.getElementById('menu1').addEventListener('click', () => {
+      document.getElementById('section1').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('menu3').addEventListener('click', () => {
+      document.getElementById('section3').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('menu4').addEventListener('click', () => {
+      document.getElementById('section4').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
