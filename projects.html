@@ -30,7 +30,7 @@
             letter-spacing: 0.05em;
         }
 
-        .button1 {
+        .button1, .button2, .button3, .button4 {
             --bg: #000;
             --hover-bg: #8abbf6;
             --hover-text: #000;
@@ -38,101 +38,24 @@
             cursor: pointer;
             border: 1px solid var(--bg);
             border-radius: 4px;
-            padding: 0.4em 1.2em; /* Reduced padding */
+            padding: 0.4em 1.2em;
             background: var(--bg);
-            font-size: 0.9em; /* Reduced font size */
+            font-size: 0.9em;
             transition: 0.2s;
         }
 
-        .button1:hover {
+        .button1:hover, .button2:hover, .button3:hover, .button4:hover {
             color: var(--hover-text);
             transform: translate(-0.25rem, -0.25rem);
             background: var(--hover-bg);
             box-shadow: 0.25rem 0.25rem var(--bg);
         }
 
-        .button1:active {
+        .button1:active, .button2:active, .button3:active, .button4:active {
             transform: translate(0);
             box-shadow: none;
         }
 
-        .button2 {
-            --bg: #000;
-            --hover-bg: #E0CA3C;
-            --hover-text: #000;
-            color: #fff;
-            cursor: pointer;
-            border: 1px solid var(--bg);
-            border-radius: 4px;
-            padding: 0.4em 1.2em; /* Reduced padding */
-            background: var(--bg);
-            font-size: 0.9em; /* Reduced font size */
-            transition: 0.2s;
-        }
-
-        .button2:hover {
-            color: var(--hover-text);
-            transform: translate(0.25rem, 0.25rem);
-            background: var(--hover-bg);
-            box-shadow: -0.25rem 0.25rem var(--bg);
-        }
-
-        .button2:active {
-            transform: translate(0);
-            box-shadow: none;
-        }
-
-        .button3 {
-            --bg: #000;
-            --hover-bg: #41EAD4;
-            --hover-text: #000;
-            color: #fff;
-            cursor: pointer;
-            border: 1px solid var(--bg);
-            border-radius: 4px;
-            padding: 0.4em 1.2em; /* Reduced padding */
-            background: var(--bg);
-            font-size: 0.9em; /* Reduced font size */
-            transition: 0.2s;
-        }
-
-        .button3:hover {
-            color: var(--hover-text);
-            transform: translate(-0.25rem, -0.25rem);
-            background: var(--hover-bg);
-            box-shadow: 0.25rem 0.25rem var(--bg);
-        }
-
-        .button3:active {
-            transform: translate(0);
-            box-shadow: none;
-        }
-
-        .button4 {
-            --bg: #000;
-            --hover-bg: #ffc8dd ;
-            --hover-text: #000;
-            color: #fff;
-            cursor: pointer;
-            border: 1px solid var(--bg);
-            border-radius: 4px;
-            padding: 0.4em 1.2em; /* Reduced padding */
-            background: var(--bg);
-            font-size: 0.9em; /* Reduced font size */
-            transition: 0.2s;
-        }
-
-        .button4:hover {
-            color: var(--hover-text);
-            transform: translate(0.25rem, 0.25rem);
-            background: var(--hover-bg);
-            box-shadow: -0.25rem 0.25rem var(--bg);
-        }
-
-        .button4:active {
-            transform: translate(0);
-            box-shadow: none;
-        }
         .btn {
             padding: .5em;
             background: none;
@@ -177,48 +100,48 @@
 </head>
 
 <body class="bg-[#ffffff]">
-    <a href="index.html "><div class="btn w-[55px] absolute top-2 left-4">Home</div></a>
+    <a href="index.html"><div class="btn w-[55px] absolute top-2 left-4">Home</div></a>
     <div class="h-[40px]"></div>
-    <div class="w-full max-w-screen-xl bg-[#07070AE3] rounded-3xl m-16 mt-5 ml-24 p-7">
-        <h1 class="projects-heading text-6xl tracking-normal">Projects</h1>
+    <div class="w-full max-w-screen-xl bg-[#07070AE3] rounded-3xl p-4 md:m-8 md:p-7">
+        <h1 class="projects-heading text-4xl md:text-6xl tracking-normal">Projects</h1>
         <br>
-        <p class="text-[#BABFC4] text-xl tracking-wide font-sans">Here are some of the projects I have worked on.</p>
+        <p class="text-[#BABFC4] text-lg md:text-xl tracking-wide font-sans">Here are some of the projects I have worked on.</p>
     </div>
-    <!-- <div class="h-[10px]"></div> -->
+    <div class="h-[10px] md:h-[70px]"></div>
 
-   <a href="musiqor.html">
-    <div class="min-h-96 md:p-0 sm:p-0 w-full flex flex-col items-center project">
-        <div class=" button1 rounded-3xl bg-gray-200 w-full max-w-screen-xl h-[400px] p-5 flex items-end mb-1">
-            <p class="project-title text-[#000000] text-2xl px-5">Musiqor: <span class="font-mono lowercase font-thin text-base text-wrap pr-10"> The ultimate platform for musicians, producers, and creatives to connect, collaborate, and innovate. Showcase your talent, discover like-minded artists, and push the boundaries of music together.</span></p>
-            <video src="MUSIQOR_Video.webm" autoplay loop muted playsinline class="ml-auto my-3 rounded-3xl border-[5px] shadow-2xl border-green-500 w-[600px] h-auto">
+    <a href="musiqor">
+        <div class="min-h-96 w-full flex flex-col items-center project">
+            <div class="button1 rounded-3xl bg-gray-200 w-full max-w-screen-xl h-auto p-5 flex flex-col md:flex-row items-end mb-1">
+                <p class="project-title text-[#000000] text-xl md:text-2xl px-5">Musiqor: <span class="font-mono lowercase font-thin text-base text-wrap pr-10"> The ultimate platform for musicians, producers, and creatives to connect, collaborate, and innovate. Showcase your talent, discover like-minded artists, and push the boundaries of music together.</span></p>
+                <video src="MUSIQOR_Video.webm" autoplay loop muted playsinline class="ml-auto my-3 rounded-3xl border-[5px] shadow-2xl border-green-500 w-full md:w-[600px] h-auto">
+            </div>
         </div>
-    </div>
     </a>
-    <div class="h-[70px]"></div>
+    <div class="h-[10px] md:h-[70px]"></div>
 
     <!-- proj-2 -->
-    <div class="min-h-96 md:p-0 sm:p-0 w-full flex flex-col items-center project">
-        <div class="button2 rounded-3xl bg-gray-200 w-full max-w-screen-xl h-[400px] p-5 flex items-end mb-1">
-            <video src="Catalyx.webm" autoplay loop muted playsinline class="rounded-3xl border-[5px] border-blue-400 shadow-2xl w-[600px] h-auto mr-4 z-10"></video>
-            <p class="project-title text-[#000000] text-2xl ml-8 self-end">Catalyx:<span class="font-mono lowercase font-thin text-base text-wrap -pl-5"> The all-in-one toolkit for startups, offering essential resources for planning, funding, launching, and scaling businesses, helping entrepreneurs overcome early-stage challenges and turn ideas into reality.</span></p>
+    <div class="min-h-96 w-full flex flex-col items-center project">
+        <div class="button2 rounded-3xl bg-gray-200 w-full max-w-screen-xl h-auto p-5 flex flex-col md:flex-row items-end mb-1">
+            <video src="Catalyx.webm" autoplay loop muted playsinline class="rounded-3xl border-[5px] border-blue-400 shadow-2xl w-full md:w-[600px] h-auto mr-4 z-10"></video>
+            <p class="project-title text-[#000000] text-xl md:text-2xl ml-8 self-end">Catalyx:<span class="font-mono lowercase font-thin text-base text-wrap -pl-5"> The all-in-one toolkit for startups, offering essential resources for planning, funding, launching, and scaling businesses, helping entrepreneurs overcome early-stage challenges and turn ideas into reality.</span></p>
         </div>
     </div>
-    <div class="h-[70px]"></div>
+    <div class="h-[10px] md:h-[70px]"></div>
 
     <!-- proj3 -->
-    <div class="min-h-96 md:p-0 sm:p-0 w-full flex flex-col items-center project">
-        <div class=" button1 rounded-3xl bg-gray-200 w-full max-w-screen-xl h-[400px] p-5 flex items-end mb-1">
-            <p class="project-title text-[#000000] text-2xl px-5">Vitalyx: <span class="font-mono lowercase font-thin text-base text-wrap pr-10"> Vitalyx is a healthcare app that streamlines India's system with digital records, simplified admissions, and improved doctor-patient communication, reducing paperwork and enhancing efficiency, especially in emergencies.<span></p>
-            <video src="MUSIQOR_Video.webm" autoplay loop muted playsinline class="ml-auto my-3 rounded-3xl border-[5px] shadow-2xl border-green-500 w-[600px] h-auto">
+    <div class="min-h-96 w-full flex flex-col items-center project">
+        <div class="button1 rounded-3xl bg-gray-200 w-full max-w-screen-xl h-auto p-5 flex flex-col md:flex-row items-end mb-1">
+            <p class="project-title text-[#000000] text-xl md:text-2xl px-5">Vitalyx: <span class="font-mono lowercase font-thin text-base text-wrap pr-10"> Vitalyx is a healthcare app that streamlines India's system with digital records, simplified admissions, and improved doctor-patient communication, reducing paperwork and enhancing efficiency, especially in emergencies.</span></p>
+            <video src="MUSIQOR_Video.webm" autoplay loop muted playsinline class="ml-auto my-3 rounded-3xl border-[5px] shadow-2xl border-green-500 w-full md:w-[600px] h-auto">
         </div>
     </div>
-    <div class="h-[70px]"></div>
+    <div class="h-[10px] md:h-[70px]"></div>
 
     <!-- proj4 -->
-    <div class="min-h-96 md:p-0 sm:p-0 w-full flex flex-col items-center project">
-        <div class="button2 rounded-3xl bg-gray-200 w-full max-w-screen-xl h-[400px] p-5 flex items-end mb-1">
-            <video src="railenquish.webm" autoplay loop muted playsinline class="rounded-3xl border-[5px] border-blue-400 shadow-2xl w-[600px] h-auto mr-4 z-10"></video>
-            <p class="project-title text-[#000000] text-2xl ml-8 self-end">Railenquish:<span class="font-mono lowercase font-thin text-base text-wrap -pl-5"> Railenquish revolutionizes Indian Railways by streamlining bookings, delivering real-time updates, and enhancing accessibility, ensuring a seamless, efficient, and enjoyable travel experience for all passengers.</span></p>
+    <div class="min-h-96 w-full flex flex-col items-center project">
+        <div class="button2 rounded-3xl bg-gray-200 w-full max-w-screen-xl h-auto p-5 flex flex-col md:flex-row items-end mb-1">
+            <video src="railenquish.webm" autoplay loop muted playsinline class="rounded-3xl border-[5px] border-blue-400 shadow-2xl w-full md:w-[600px] h-auto mr-4 z-10"></video>
+            <p class="project-title text-[#000000] text-xl md:text-2xl ml-8 self-end">Railenquish:<span class="font-mono lowercase font-thin text-base text-wrap -pl-5"> Railenquish revolutionizes Indian Railways by streamlining bookings, delivering real-time updates, and enhancing accessibility, ensuring a seamless, efficient, and enjoyable travel experience for all passengers.</span></p>
         </div>
     </div>
 
@@ -247,5 +170,4 @@
         });
     </script>
 </body>
-
 </html>
