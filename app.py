@@ -3,7 +3,6 @@ import mysql.connector
 
 app = Flask(__name__)
 
-# Database connection
 db = mysql.connector.connect(
     host="localhost",
     user="root",
@@ -12,8 +11,8 @@ db = mysql.connector.connect(
 )
 cursor = db.cursor()
 
-@app.route('/')
-def home():
+@app.route('/secret')
+def secret_page():
     return render_template('secret.html')
 
 @app.route('/submit', methods=['POST'])
@@ -30,6 +29,14 @@ def submit_marks():
     db.commit()
 
     return jsonify({'status': 'success', 'message': 'Marks submitted successfully!'})
+
+@app.route('/get_marks', methods=['GET'])
+def get_marks():
+    cursor.execute("SELECT name, marks, exam_date FROM marks")
+    results = cursor.fetchall()
+    data = [{"name": row[0], "marks": row[1], "exam_date": row[2].strftime('%Y-%m-%d')} for row in results]
+    return jsonify(data)
+
 
 if __name__ == '__main__':
     app.run(debug=True)
