@@ -1,104 +1,83 @@
-const express = require('express');
-const mysql = require('mysql2');
-const bodyParser = require('body-parser');
-const cors = require('cors');
+const express = require("express");
+const cors = require("cors");
+const mysql = require("mysql2");
+const bodyParser = require("body-parser");
 
-// Initialize the app
 const app = express();
-const port = 5000;
+const port = 3000;
 
-// Middleware
+// Enable CORS
+app.use(cors());
 app.use(bodyParser.json());
-app.use(cors()); // To allow cross-origin requests from the frontend
 
 // MySQL Connection
 const db = mysql.createConnection({
-  host: 'localhost',    // Your MySQL host
-  user: 'root',         // Your MySQL username
-  password: '',         // Your MySQL password
-  database: 'jee_marks' // Your database name
+  host: "localhost",
+  user: "root",  // Replace with your MySQL username
+  password: "arnav",  // Replace with your MySQL password
+  database: "jee_marks", // Replace with your database name
 });
 
-// Connect to the database
 db.connect((err) => {
   if (err) {
-    console.error('Error connecting to the database:', err);
+    console.error("Error connecting to the database:", err);
   } else {
-    console.log('Connected to the MySQL database');
+    console.log("Connected to the database.");
   }
 });
 
-// Create table if it doesn't exist
-db.query(`
-  CREATE TABLE IF NOT EXISTS marks (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255),
-    year INT,
-    exam_date DATE,
-    shift ENUM('Morning', 'Evening'),
-    marks INT
-  )
-`, (err, result) => {
-  if (err) {
-    console.error('Error creating table:', err);
-  } else {
-    console.log('Table created or already exists');
-  }
-});
-
-// Endpoint to fetch all records
-app.get('/marks', (req, res) => {
-  const sql = 'SELECT * FROM marks';
-  db.query(sql, (err, results) => {
-    if (err) {
-      res.status(500).send('Error fetching records');
-    } else {
-      res.json(results);
-    }
-  });
-});
-
-// Endpoint to add a new record
-app.post('/marks', (req, res) => {
+// Route to add a new marks record
+app.post("/marks", (req, res) => {
   const { name, year, exam_date, shift, marks } = req.body;
-  const sql = 'INSERT INTO marks (name, year, exam_date, shift, marks) VALUES (?, ?, ?, ?, ?)';
-  db.query(sql, [name, year, exam_date, shift, marks], (err, result) => {
+  const query = "INSERT INTO marks (name, year, exam_date, shift, marks) VALUES (?, ?, ?, ?, ?)";
+  db.query(query, [name, year, exam_date, shift, marks], (err, result) => {
     if (err) {
-      res.status(500).send('Error adding record');
-    } else {
-      res.json({ message: 'Record added successfully!' });
+      console.error("Error inserting record:", err);
+      return res.status(500).send("Error inserting record");
     }
+    res.json({ message: "Record added successfully!" });
   });
 });
 
-// Endpoint to update a record
-app.put('/marks/:id', (req, res) => {
+// Route to get all marks records
+app.get("/marks", (req, res) => {
+  const query = "SELECT * FROM marks";
+  db.query(query, (err, results) => {
+    if (err) {
+      console.error("Error retrieving records:", err);
+      return res.status(500).send("Error retrieving records");
+    }
+    res.json(results);
+  });
+});
+
+// Route to edit a marks record
+app.put("/marks/:id", (req, res) => {
   const { name, year, exam_date, shift, marks } = req.body;
   const { id } = req.params;
-  const sql = 'UPDATE marks SET name = ?, year = ?, exam_date = ?, shift = ?, marks = ? WHERE id = ?';
-  db.query(sql, [name, year, exam_date, shift, marks, id], (err, result) => {
+  const query = "UPDATE marks SET name = ?, year = ?, exam_date = ?, shift = ?, marks = ? WHERE id = ?";
+  db.query(query, [name, year, exam_date, shift, marks, id], (err, result) => {
     if (err) {
-      res.status(500).send('Error updating record');
-    } else {
-      res.json({ message: 'Record updated successfully!' });
+      console.error("Error updating record:", err);
+      return res.status(500).send("Error updating record");
     }
+    res.json({ message: "Record updated successfully!" });
   });
 });
 
-// Endpoint to delete a record
-app.delete('/marks/:id', (req, res) => {
+// Route to delete a marks record
+app.delete("/marks/:id", (req, res) => {
   const { id } = req.params;
-  const sql = 'DELETE FROM marks WHERE id = ?';
-  db.query(sql, [id], (err, result) => {
+  const query = "DELETE FROM marks WHERE id = ?";
+  db.query(query, [id], (err, result) => {
     if (err) {
-      res.status(500).send('Error deleting record');
-    } else {
-      res.json({ message: 'Record deleted successfully!' });
+      console.error("Error deleting record:", err);
+      return res.status(500).send("Error deleting record");
     }
+    res.json({ message: "Record deleted successfully!" });
   });
 });
 
-// Start the server
 app.listen(port, () => {
   console.log(`Server running on http://localhost:${port}`);
 });
