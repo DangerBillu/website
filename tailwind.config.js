@@ -35,3 +35,10 @@ module.exports = {
   variants: {},
   plugins: [],
 }
+
+export default {
+  theme: {
+     extend: {}, 
+ },
+plugins: [require('tailwindcss-motion')], 
+};
