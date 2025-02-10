@@ -60,6 +60,27 @@
     .nav-link.active::after {
       width: 100%;
     }
+
+    .fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #3b82f6;
+      color: white;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .fab:hover {
+      transform: scale(1.1);
+      background: #2563eb;
+    }
   </style>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -71,7 +92,8 @@
       // Section observer
       const sections = document.querySelectorAll('section');
       const navLinks = document.querySelectorAll('.nav-link');
-      
+      const headerHeight = document.querySelector('header').offsetHeight;
+
       const updateProgress = () => {
         const scrollTop = document.documentElement.scrollTop;
         const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -91,22 +113,61 @@
             });
           }
         });
-      }, { threshold: 0.25 });
+      }, { 
+        threshold: 0.25,
+        rootMargin: `-${headerHeight}px 0px -30% 0px` // Adjusted for header height
+      });
 
       sections.forEach(section => observer.observe(section));
       window.addEventListener('scroll', updateProgress);
 
-      // Smooth scroll
+      // Smooth scroll with offset
       document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
           e.preventDefault();
-          const target = document.querySelector(this.getAttribute('href'));
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
+          const targetId = this.getAttribute('href');
+          const target = document.querySelector(targetId);
+          const targetPosition = target.offsetTop - headerHeight - 20; // 20px buffer
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
           });
         });
       });
+
+      // Floating Action Button (FAB)
+      const fab = document.createElement('div');
+      fab.className = 'fab cursor-pointer';
+      fab.innerHTML = '⬆️';
+      fab.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.body.appendChild(fab);
+
+      // Like/Dislike with localStorage persistence
+      let likeCount = parseInt(localStorage.getItem('likeCount')) || 0;
+      let dislikeCount = parseInt(localStorage.getItem('dislikeCount')) || 0;
+      
+      const updateCounts = () => {
+        document.getElementById("likeCount").innerText = likeCount;
+        document.getElementById("dislikeCount").innerText = dislikeCount;
+        localStorage.setItem('likeCount', likeCount);
+        localStorage.setItem('dislikeCount', dislikeCount);
+      };
+      
+      document.getElementById("like-btn").addEventListener('click', () => {
+        likeCount++;
+        updateCounts();
+      });
+      
+      document.getElementById("dislike-btn").addEventListener('click', () => {
+        dislikeCount++;
+        updateCounts();
+      });
+      
+      // Initialize counts
+      updateCounts();
     });
   </script>
 </head>
@@ -129,7 +190,7 @@
   <nav class="fixed right-8 top-1/2 -translate-y-1/2 hidden lg:block z-40 space-y-3">
     <div class="bg-[#101010]/90 backdrop-blur-lg p-4 rounded-xl shadow-xl">
       <h3 class="text-sm font-semibold text-slate-400 mb-3">CONTENTS</h3>
-      <ul class="space-y-4">
+      <ul class="space-y-2">
         <li><a href="#rabbitR1" class="nav-link text-slate-300 text-sm font-medium">The Rabbit R1</a></li>
         <li><a href="#humanePin" class="nav-link text-slate-300 text-sm font-medium">Humane AI Pin</a></li>
         <li><a href="#biggerPicture" class="nav-link text-slate-300 text-sm font-medium">Bigger Picture</a></li>
@@ -148,6 +209,14 @@
           <span class="text-slate-400 text-3xl md:text-4xl">(Spoiler: They Won’t)</span>
         </h1>
         <div class="flex items-center space-x-4 mb-8">
+          <div class="flex space-x-2">
+            <button id="like-btn" class="bg-[#202020] hover:bg-[#303030] px-4 py-2 rounded-lg transition-all duration-300">
+              👍 <span id="likeCount" class="ml-1.5">0</span>
+            </button>
+            <button id="dislike-btn" class="bg-[#202020] hover:bg-[#303030] px-4 py-2 rounded-lg transition-all duration-300">
+              👎 <span id="dislikeCount" class="ml-1.5">0</span>
+            </button>
+          </div>
           <span class="text-slate-500 text-sm">•</span>
           <span class="text-slate-400 text-sm">5 min read</span>
         </div>
@@ -204,8 +273,7 @@
       </section>
     </article>
   </main>
-  <footer class="py-8">
-
+  <footer class="py-14">
   </footer>
 </body>
 </html>
