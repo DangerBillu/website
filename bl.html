@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rabbit R1 and Humane AI Pin Are Here to ‘Save Us’ From Smartphones (Spoiler: They Won’t)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/x-icon" href="fav.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-section {
+      animation: slideIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    .progress-bar {
+      height: 3px;
+      background: #3b82f6;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      transition: width 0.3s ease-out;
+    }
+
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #3b82f6;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-link.active {
+      color: #3b82f6;
+    }
+
+    .nav-link.active::after {
+      width: 100%;
+    }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Progress bar
+      const progressBar = document.createElement('div');
+      progressBar.className = 'progress-bar';
+      document.body.prepend(progressBar);
+
+      // Section observer
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      const updateProgress = () => {
+        const scrollTop = document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (scrollTop / scrollHeight) * 100;
+        progressBar.style.width = `${scrolled}%`;
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-section');
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href').slice(1) === entry.target.id) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }, { threshold: 0.25 });
+
+      sections.forEach(section => observer.observe(section));
+      window.addEventListener('scroll', updateProgress);
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        });
+      });
+    });
+
+    // Like/Dislike with localStorage persistence
+    let likeCount = localStorage.getItem('likeCount') || 0;
+    let dislikeCount = localStorage.getItem('dislikeCount') || 0;
+    
+    function updateCounts() {
+      document.getElementById("likeCount").innerText = likeCount;
+      document.getElementById("dislikeCount").innerText = dislikeCount;
+      localStorage.setItem('likeCount', likeCount);
+      localStorage.setItem('dislikeCount', dislikeCount);
+    }
+    
+    function like() {
+      likeCount++;
+      updateCounts();
+    }
+    
+    function dislike() {
+      dislikeCount++;
+      updateCounts();
+    }
+    
+    // Initialize counts
+    updateCounts();
+  </script>
+</head>
+<body class="bg-black text-white font-['Inter']">
+  <!-- Progress Bar -->
+  <div class="progress-bar"></div>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 mx-auto w-full md:max-w-3/4 lg:w-2/4 h-[50px] flex justify-between items-center my-4 md:my-8 rounded-md backdrop-blur-md bg-gradient-to-r from-[#101010]/85 to-[#101010]/85 z-50 px-4">
+    <nav class="text-white font-sans font-bold text-xl md:text-2xl">
+      <a href="/index">arnav</a>
+    </nav>
+    <nav class="flex space-x-4 md:space-x-6">
+      <a href="/blogs" class="text-white font-sans font-medium text-sm md:text-lg">blog</a>
+      <a href="/projects" class="text-white font-sans font-medium text-sm md:text-lg">projects</a>
+    </nav>
+  </header>
+
+  <!-- Modern Section Navigation -->
+  <nav class="fixed right-8 top-1/2 -translate-y-1/2 hidden lg:block z-40 space-y-3">
+    <div class="bg-[#101010]/90 backdrop-blur-lg p-4 rounded-xl shadow-xl">
+      <h3 class="text-sm font-semibold text-slate-400 mb-3">CONTENTS</h3>
+      <ul class="space-y-2">
+        <li><a href="#rabbitR1" class="nav-link text-slate-300 text-sm font-medium">The Rabbit R1</a></li>
+        <li><a href="#humanePin" class="nav-link text-slate-300 text-sm font-medium">Humane AI Pin</a></li>
+        <li><a href="#biggerPicture" class="nav-link text-slate-300 text-sm font-medium">Bigger Picture</a></li>
+        <li><a href="#verdict" class="nav-link text-slate-300 text-sm font-medium">Verdict</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="pt-24 md:pt-32 px-4 md:px-0 max-w-[80%] lg:max-w-[50%] mx-auto relative">
+    <article class="space-y-16">
+      <!-- Title Section -->
+      <header class="animate-section">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+          The Rabbit R1 and Humane AI Pin Are Here to ‘Save Us’ From Smartphones<br>
+          <span class="text-slate-400 text-3xl md:text-4xl">(Spoiler: They Won’t)</span>
+        </h1>
+        <div class="flex items-center space-x-4 mb-8">
+          <div class="flex space-x-2">
+            <button onclick="like()" class="bg-[#202020] hover:bg-[#303030] px-4 py-2 rounded-lg transition-all duration-300">
+              👍 <span id="likeCount" class="ml-1.5">0</span>
+            </button>
+            <button onclick="dislike()" class="bg-[#202020] hover:bg-[#303030] px-4 py-2 rounded-lg transition-all duration-300">
+              👎 <span id="dislikeCount" class="ml-1.5">0</span>
+            </button>
+          </div>
+          <span class="text-slate-500 text-sm">•</span>
+          <span class="text-slate-400 text-sm">5 min read</span>
+        </div>
+      </header>
+
+      <!-- Rabbit R1 Section -->
+      <section id="rabbitR1" class="animate-section">
+        <h2 class="text-3xl md:text-4xl font-semibold mb-4">🐇 The Rabbit R1: Cute Name, But What’s the Point?</h2>
+        <p class="text-slate-300 mb-4">
+          First up, the Rabbit R1. It looks like a Tamagotchi had a baby with a walkie-talkie, and honestly? That’s the best thing about it. The design is fun, the orange wheel is satisfying to spin, and partnering with Teenage Engineering means it’s objectively cooler than your AirPods case. But here’s the kicker: what does it actually DO?
+        </p>
+        <p class="text-slate-300 mb-4">
+          Rabbit claims this little gadget can replace your smartphone with its “Large Action Model” (LAM) AI. It can book Ubers, order pizza, play music, and—wait for it—learn new apps for you. Sounds rad… until you realize you’re carrying a second device that does what your phone already does, just slower. Oh, and the battery life? Rumor has it you’ll be charging this thing more often than your juul.
+        </p>
+        <blockquote class="text-slate-400 italic border-l-4 border-slate-500 pl-4">
+          Hot take: The R1 feels like a solution in search of a problem. Sure, it’s fun, but dropping $199 to awkwardly talk to a plastic square instead of just… using your phone? Pass the dutchie, because someone’s smoking something. 🍃
+        </blockquote>
+      </section>
+
+      <!-- Humane AI Pin Section -->
+      <section id="humanePin" class="animate-section">
+        <h2 class="text-3xl md:text-4xl font-semibold mb-4">📌 The Humane AI Pin: Peak “Look How Future I Am” Energy</h2>
+        <p class="text-slate-300 mb-4">
+          Now, the Humane AI Pin. This <strong>699 (+24/month subscription, because of course)</strong> wearable wants to project a laser screen onto your palm and let you whisper sweet nothings to AI. It’s giving Black Mirror, but make it fashion.
+        </p>
+        <p class="text-slate-300 mb-4">
+          Let’s applaud the ambition: no screen! Gesture controls! A camera that’s always watching (privacy? never heard of her)! But here’s the reality check: projecting a green monochrome display onto your hand only works if you’re standing in a cave. Step into sunlight? Congrats, your fancy laser UI is now a sad, invisible ghost. And don’t get me started on the voice commands. Imagine hissing “Hey AI, text my mom 😍” in a crowded Starbucks. You’ll get more side-eye than a guy blasting TikTok on speakerphone.
+        </p>
+        <blockquote class="text-slate-400 italic border-l-4 border-slate-500 pl-4">
+          Spicy truth: The AI Pin is what happens when ex-Apple employees try to out-Apple Apple. It’s concept car vibes—cool to fantasize about, wildly impractical IRL. 🚗
+        </blockquote>
+      </section>
+
+      <!-- Bigger Picture Section -->
+      <section id="biggerPicture" class="animate-section">
+        <h2 class="text-3xl md:text-4xl font-semibold mb-4">📱 The Bigger Picture: Stop Trying to Make ‘Post-Smartphone’ Happen</h2>
+        <p class="text-slate-300 mb-4">
+          Both gadgets share the same fatal flaw: they’re trying to “fix” smartphones by… reinventing them, but worse. The Rabbit R1 and Humane Pin want to be the main character of your tech life, but they’re really just expensive accessories for people who’ve already run out of things to flex.
+        </p>
+        <p class="text-slate-300 mb-4">
+          Let’s be real: smartphones won because they’re good at everything. These devices? They’re gimmicks with identity crises. The Rabbit R1 is a smartphone sidekick you don’t need. The Humane Pin is a $699 way to look like you’re arguing with Siri’s angsty cousin.
+        </p>
+      </section>
+
+      <!-- Verdict Section -->
+      <section id="verdict" class="animate-section">
+        <h2 class="text-3xl md:text-4xl font-semibold mb-4">🎮 The Verdict: Cool Toys, Dumb Futures</h2>
+        <p class="text-slate-300 mb-4">
+          Do I hate these devices? Nah. Innovation is cool! The R1’s LAM tech is intriguing, and Humane’s projection wizardry is kinda mind-blowing. But let’s stop pretending either of these is the “future of computing.” Right now, they’re glorified Fitbits for tech nerds—fun to show off, destined to collect dust in a drawer by 2025.
+        </p>
+        <blockquote class="text-slate-400 italic border-l-4 border-slate-500 pl-4">
+          Final thought: If you’ve got cash to burn and a desperate need to feel like Tony Stark, go for it. For the rest of us? Stick with your iPhone. At least it doesn’t require a tutorial to send a damn email. 📧
+        </blockquote>
+      </section>
+
+      <!-- Comment Section -->
+      <section class="animate-section bg-[#101010] p-6 rounded-xl">
+        <h2 class="text-2xl font-semibold mb-6">Join the Conversation</h2>
+        <div class="space-y-4">
+          <textarea 
+            class="w-full bg-[#202020] text-white p-4 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+            rows="4"
+            placeholder="Share your thoughts..."
+          ></textarea>
+          <button class="bg-blue-600 hover:bg-blue-700 px-6 py-2.5 rounded-lg font-medium transition-all transform hover:scale-[1.02]">
+            Post Comment
+          </button>
+          <div class="space-y-4 mt-6" id="comments">
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="py-8">
+
+  </footer>
+</body>
+</html>
