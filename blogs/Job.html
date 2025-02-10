@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html, body {
+            overflow: hidden; /* Disable scrolling */
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <header class="fixed top-0 left-0 right-0 mx-auto w-full md:max-w-3/4 lg:w-2/4 h-[50px] flex justify-between items-center my-4 md:my-8 rounded-md backdrop-blur-md bg-gradient-to-r from-[#101010]/85 to-[#101010]/85 z-50 px-4">
+        <nav class="text-white font-bold text-xl"><a href="/index" class="hover:text-blue-400 transition-colors">arnav</a></nav>
+        <nav class="flex space-x-6">
+            <a href="/blogs" class="text-white font-medium hover:text-blue-400 transition-colors">blog</a>
+            <a href="/projects" class="text-white font-medium hover:text-blue-400 transition-colors">projects</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="h-screen flex flex-col items-center justify-center">
+        <div class="text-center">
+            <h1 class="text-4xl font-bold text-blue-400">Work in Progress</h1>
+            <p class="mt-2 text-gray-400">New article coming soon</p>
+        </div>
+        <footer class="absolute bottom-8 text-center text-slate-400">
+            <a href="/blogs" class="text-blue-400 hover:underline">← Back to Blogs</a>
+        </footer>
+    </main>
+</body>
+</html>
