@@ -108,30 +108,6 @@
         });
       });
     });
-
-    // Like/Dislike with localStorage persistence
-    let likeCount = localStorage.getItem('likeCount') || 0;
-    let dislikeCount = localStorage.getItem('dislikeCount') || 0;
-    
-    function updateCounts() {
-      document.getElementById("likeCount").innerText = likeCount;
-      document.getElementById("dislikeCount").innerText = dislikeCount;
-      localStorage.setItem('likeCount', likeCount);
-      localStorage.setItem('dislikeCount', dislikeCount);
-    }
-    
-    function like() {
-      likeCount++;
-      updateCounts();
-    }
-    
-    function dislike() {
-      dislikeCount++;
-      updateCounts();
-    }
-    
-    // Initialize counts
-    updateCounts();
   </script>
 </head>
 <body class="bg-black text-white font-['Inter']">
@@ -153,7 +129,7 @@
   <nav class="fixed right-8 top-1/2 -translate-y-1/2 hidden lg:block z-40 space-y-3">
     <div class="bg-[#101010]/90 backdrop-blur-lg p-4 rounded-xl shadow-xl">
       <h3 class="text-sm font-semibold text-slate-400 mb-3">CONTENTS</h3>
-      <ul class="space-y-2">
+      <ul class="space-y-4">
         <li><a href="#rabbitR1" class="nav-link text-slate-300 text-sm font-medium">The Rabbit R1</a></li>
         <li><a href="#humanePin" class="nav-link text-slate-300 text-sm font-medium">Humane AI Pin</a></li>
         <li><a href="#biggerPicture" class="nav-link text-slate-300 text-sm font-medium">Bigger Picture</a></li>
@@ -172,14 +148,6 @@
           <span class="text-slate-400 text-3xl md:text-4xl">(Spoiler: They Won’t)</span>
         </h1>
         <div class="flex items-center space-x-4 mb-8">
-          <div class="flex space-x-2">
-            <button onclick="like()" class="bg-[#202020] hover:bg-[#303030] px-4 py-2 rounded-lg transition-all duration-300">
-              👍 <span id="likeCount" class="ml-1.5">0</span>
-            </button>
-            <button onclick="dislike()" class="bg-[#202020] hover:bg-[#303030] px-4 py-2 rounded-lg transition-all duration-300">
-              👎 <span id="dislikeCount" class="ml-1.5">0</span>
-            </button>
-          </div>
           <span class="text-slate-500 text-sm">•</span>
           <span class="text-slate-400 text-sm">5 min read</span>
         </div>
@@ -233,23 +201,6 @@
         <blockquote class="text-slate-400 italic border-l-4 border-slate-500 pl-4">
           Final thought: If you’ve got cash to burn and a desperate need to feel like Tony Stark, go for it. For the rest of us? Stick with your iPhone. At least it doesn’t require a tutorial to send a damn email. 📧
         </blockquote>
-      </section>
-
-      <!-- Comment Section -->
-      <section class="animate-section bg-[#101010] p-6 rounded-xl">
-        <h2 class="text-2xl font-semibold mb-6">Join the Conversation</h2>
-        <div class="space-y-4">
-          <textarea 
-            class="w-full bg-[#202020] text-white p-4 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all"
-            rows="4"
-            placeholder="Share your thoughts..."
-          ></textarea>
-          <button class="bg-blue-600 hover:bg-blue-700 px-6 py-2.5 rounded-lg font-medium transition-all transform hover:scale-[1.02]">
-            Post Comment
-          </button>
-          <div class="space-y-4 mt-6" id="comments">
-          </div>
-        </div>
       </section>
     </article>
   </main>
