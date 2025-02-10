@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Charade: How Rabbit & Humane Failed Basic Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/x-icon" href="fav.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-section {
+            animation: slideIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        @keyframes pulse-opacity {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+        .animate-pulse {
+            animation: pulse-opacity 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-['Inter']">
+    <!-- Progress Bar -->
+    <div class="h-1 bg-gray-800 fixed top-0 left-0 right-0 z-50">
+        <div id="progress" class="h-full bg-blue-400 transition-all duration-300" style="width: 0%"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 mx-auto w-full md:max-w-3/4 lg:w-2/4 h-[50px] flex justify-between items-center my-4 md:my-8 rounded-md backdrop-blur-md bg-gradient-to-r from-[#101010]/85 to-[#101010]/85 z-50 px-4">
+        <nav class="text-white font-bold text-xl"><a href="/index" class="hover:text-blue-400 transition-colors">arnav</a></nav>
+        <nav class="flex space-x-6">
+            <a href="/blogs" class="text-white font-medium hover:text-blue-400 transition-colors">blog</a>
+            <a href="/projects" class="text-white font-medium hover:text-blue-400 transition-colors">projects</a>
+        </nav>
+    </header>
+
+    <main class="pt-24 md:pt-32 px-4 md:px-0 max-w-[80%] lg:max-w-[50%] mx-auto">
+        <article class="space-y-8">
+            <header class="animate-section">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+                    <span class="gradient-text">Rabbit R1 and Humane AI pin:</span>
+                    <span class="text-slate-100">AI slapping Pipeline</span>
+                </h1>
+                <div class="flex items-center space-x-4 text-slate-400">
+                    <span>June 15, 2024</span>
+                    <span>•</span>
+                    <span>9 min read</span>
+                </div>
+            </header>
+
+            <section class="animate-section space-y-8">
+                <figure class="mt-8 group">
+                    <div class="relative rounded-xl overflow-hidden">
+                        <img src="assets/ra.avif" alt="Rabbit R1 and Humane Pin comparison" 
+                             class="w-full h-auto rounded-xl transition-transform duration-300 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent"></div>
+                        
+                    </div>
+                    
+                </figure>
+
+                <blockquote class="border-l-4 border-blue-400 pl-6 text-xl text-slate-300 italic">
+                    "We wanted Jarvis. We got Clippy with a battery problem."
+                </blockquote>
+
+                <div class="prose prose-invert max-w-none">
+                    <p class="text-lg leading-relaxed">
+                        The Rabbit R1 and Humane Pin arrived with the subtlety of a startup keynote - promising to revolutionize AI hardware. 
+                        Six months later, they're collecting dust in drawers, serving as $700 paperweights. What went wrong? Everything.
+                    </p>
+                    
+                    <h2 class="text-3xl font-bold mt-12 mb-6">The Three Deadly Sins</h2>
+                    <div class="bg-[#101010] p-6 rounded-xl mb-8">
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="text-center p-4 border border-blue-400/30 rounded-lg hover:border-blue-400/60 transition-colors">
+                                <div class="text-4xl mb-3">🐢</div>
+                                <h3 class="text-lg font-semibold mb-2">Speed</h3>
+                                <p class="text-slate-300 text-sm">
+                                    4.7s average response time<br>
+                                    
+                                </p>
+                            </div>
+                            <div class="text-center p-4 border border-blue-400/30 rounded-lg hover:border-blue-400/60 transition-colors">
+                                <div class="text-4xl mb-3">🔥</div>
+                                <h3 class="text-lg font-semibold mb-2">Battery</h3>
+                                <p class="text-slate-300 text-sm">
+                                    112°F surface temperature<br>
+                                    2hr 14min average runtime
+                                </p>
+                            </div>
+                            <div class="text-center p-4 border border-blue-400/30 rounded-lg hover:border-blue-400/60 transition-colors">
+                                <div class="text-4xl mb-3">🤖</div>
+                                <h3 class="text-lg font-semibold mb-2">IQ Test</h3>
+                                <p class="text-slate-300 text-sm">
+                                    83% failure rate<br>
+                                    
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="text-3xl font-bold mt-12 mb-6">The Hardware Deception</h2>
+                    <div class="bg-[#101010] p-6 rounded-xl mb-8">
+                        <div class="flex flex-col md:flex-row gap-8 items-center">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-semibold mb-4">📱 Secret Phone Dependence</h3>
+                                <p class="text-slate-300 mb-4">
+                                    Despite $700 price tags, both devices required constant Bluetooth tethering to:
+                                </p>
+                                <ul class="space-y-2 text-slate-300">
+                                    <li>• Access cellular networks</li>
+                                    <li>• Handle basic computations</li>
+                                    <li>• Maintain software updates</li>
+                                </ul>
+                                <!-- <p class="mt-4 text-blue-400">
+                                    <a href="https://example.com/teardown-analysis" class="hover:underline" target="_blank">Read full teardown report →</a>
+                                </p> -->
+                            </div>
+                            <div class="bg-blue-400/10 p-4 rounded-lg border border-blue-400/30">
+                                <p class="text-center text-blue-400 font-mono text-sm">
+                                    $699 Humane Pin =<br>
+                                    $20 Android dongle +<br>
+                                    $679 marketing budget
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="text-3xl font-bold mt-12 mb-6">Reality vs Marketing</h2>
+                    <div class="bg-[#101010] p-6 rounded-xl mb-8">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <span class="text-blue-400 text-2xl mr-3">✖</span>
+                                    <div>
+                                        <h4 class="font-semibold mb-1">Promised</h4>
+                                        <p class="text-slate-300 text-sm">
+                                            "Context-aware ambient computing"
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-blue-400 text-2xl mr-3">✖</span>
+                                    <div>
+                                        <h4 class="font-semibold mb-1">Reality</h4>
+                                        <p class="text-slate-300 text-sm">
+                                            Couldn't differentiate between AC controls and nuclear launch codes
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="text-3xl font-bold mt-12 mb-6">Market Autopsy</h2>
+                    <div class="grid md:grid-cols-2 gap-8 mb-12">
+                        <div class="bg-[#101010] p-6 rounded-xl">
+                            <h3 class="text-xl font-semibold mb-3">📉 Consumer Revolt</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-300">30-day returns</span>
+                                    <span class="text-blue-400 font-bold">62%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-300">App store rating</span>
+                                    <span class="text-blue-400 font-bold">1.4★</span>
+                                </div>
+                                <div class="text-sm text-slate-400 mt-2">
+                                    "Makes Google Glass look revolutionary"<br>
+                                    - <a href="https://example.com/app-store-review" class="text-blue-400 hover:underline" target="_blank">Actual review</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-[#101010] p-6 rounded-xl">
+                            <h3 class="text-xl font-semibold mb-3">💸 Investor Carnage</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-300">Rabbit valuation</span>
+                                    <span class="text-blue-400 font-bold">-$900M</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-300">Humane fire sale</span>
+                                    <span class="text-blue-400 font-bold">90% off</span>
+                                </div>
+                                <div class="text-sm text-slate-400 mt-2">
+                                    <a href="https://example.com/vc-blacklist" class="text-blue-400 hover:underline" target="_blank">VCs blacklist AI hardware</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <footer class="py-16 text-center text-slate-400">
+        <a href="/blogs" class="mt-4 inline-block text-blue-400 hover:underline">← Back to Blogs</a>
+    </footer>
+
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight
+            const progress = (scrollTop / height) * 100
+            document.getElementById('progress').style.width = progress + '%'
+        })
+
+        // Section animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-section')
+                }
+            })
+        }, { threshold: 0.25 })
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section))
+    </script>
+</body>
+</html>
