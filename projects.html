@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Arnav's Portfolio</title>
+    <link rel="stylesheet" href="output.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/x-icon" href="fav.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .hover-glow:hover {
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+        }
+
+        .minimal-card {
+            background: rgba(17, 17, 17, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .minimal-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .minimal-button {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .minimal-button:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-['Inter']">
+    <header class="fixed top-0 left-0 right-0 mx-auto w-full md:max-w-3/4 lg:w-2/4 h-[50px] flex justify-between items-center my-4 md:my-8 rounded-md backdrop-blur-md bg-gradient-to-r from-[#101010]/85 to-[#101010]/85 z-50 px-4 fade-in">
+        <nav class="text-white font-sans font-bold text-xl md:text-2xl hover-glow">arnav</nav>
+        <nav class="flex space-x-4 md:space-x-6">
+            <a href="/index" class="text-white font-sans font-medium text-sm md:text-lg hover-glow">home</a>
+            <a href="/blogs" class="text-white font-sans font-medium text-sm md:text-lg hover-glow">blog</a>
+        </nav>
+    </header>
+
+    <main class="pt-24 w-full md:pt-32 px-4 md:px-0">
+        <div class="max-w-[80%] lg:max-w-[50%] mx-auto fade-in">
+            <div class="minimal-card p-8 mb-8">
+                <h1 class="text-3xl md:text-4xl font-light mb-4">Coming Soon</h1>
+                <div class="divider mb-4"></div>
+                <p class="text-slate-400 text-lg">
+                    The projects page is currently under development and will be available soon.
+                </p>
+            </div>
+            
+            <div class="minimal-card p-8 max-w-md mx-auto">
+                <p class="text-slate-400 mb-6">
+                    In the meantime, you can view all my projects, their codebases, and Figma presentations on the home page under the "Recent Projects" section.
+                </p>
+                <a href="/" class="minimal-button inline-flex items-center px-6 py-3 rounded-lg text-white font-medium slide-in">
+                    <span>View Projects on Home Page</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="max-w-[80%] lg:max-w-[50%] mx-auto mt-14 text-center text-slate-400 fade-in">
+        <p>© 2024 Arnav Goyal. All rights reserved.</p>
+    </footer>
+</body>
+</html> 
