@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Name - Arnav's Portfolio</title>
+    <link rel="stylesheet" href="output.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/x-icon" href="fav.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hover-glow:hover {
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+        }
+
+        .project-section {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-section:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .tech-tag:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .code-block {
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -0.375rem;
+            top: 0.25rem;
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-['Inter']">
+    <header class="fixed top-0 left-0 right-0 mx-auto w-full md:max-w-3/4 lg:w-2/4 h-[50px] flex justify-between items-center my-4 md:my-8 rounded-md backdrop-blur-md bg-gradient-to-r from-[#101010]/85 to-[#101010]/85 z-50 px-4 fade-in">
+        <nav class="text-white font-sans font-bold text-xl md:text-2xl hover-glow">arnav</nav>
+        <nav class="flex space-x-4 md:space-x-6">
+            <a href="/" class="text-white font-sans font-medium text-sm md:text-lg hover-glow">home</a>
+            <a href="/projects" class="text-white font-sans font-medium text-sm md:text-lg hover-glow">projects</a>
+            <a href="/blogs" class="text-white font-sans font-medium text-sm md:text-lg hover-glow">blog</a>
+        </nav>
+    </header>
+
+    <main class="pt-24 w-full md:pt-32 px-4 md:px-0">
+        <div class="max-w-[80%] lg:max-w-[50%] mx-auto fade-in">
+            <!-- Project Header -->
+            <div class="project-section">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <h1 class="text-3xl md:text-4xl font-bold mb-4 md:mb-0">Project Name</h1>
+                    <div class="flex space-x-4">
+                        <a href="GITHUB_LINK" target="_blank" class="tech-tag flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.207 11.385.6.113.793-.258.793-.577v-2.234c-3.338.724-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.757-1.333-1.757-1.089-.744.083-.729.083-.729 1.205.084 1.839 1.238 1.839 1.238 1.07 1.835 2.807 1.304 3.492.997.108-.776.42-1.304.763-1.605-2.665-.3-5.466-1.334-5.466-5.931 0-1.31.469-2.382 1.236-3.221-.124-.303-.535-1.523.116-3.176 0 0 1.008-.322 3.301 1.23.96-.267 1.988-.399 3.011-.404 1.023.005 2.051.137 3.011.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.243 2.873.12 3.176.771.839 1.235 1.911 1.235 3.221 0 4.609-2.805 5.628-5.479 5.921.43.37.814 1.103.814 2.222v3.293c0 .32.192.694.8.577C20.565 22.097 24 17.601 24 12.297c0-6.627-5.373-12-12-12"/>
+                            </svg>
+                            GitHub
+                        </a>
+                        <a href="FIGMA_LINK" target="_blank" class="tech-tag flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.019 3.019 3.019h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.098-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/>
+                            </svg>
+                            Figma
+                        </a>
+                    </div>
+                </div>
+                <p class="text-slate-300 text-lg mb-6">Project description goes here. This should be a detailed overview of what the project is about, its purpose, and its main features.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tech-tag">Status: Completed</span>
+                    <span class="tech-tag">Type: Hack-a-thon</span>
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">Python</span>
+                </div>
+            </div>
+
+            <!-- Project Demo -->
+            <div class="project-section">
+                <h2 class="text-2xl font-bold mb-4">Project Demo</h2>
+                <div class="aspect-video rounded-lg overflow-hidden">
+                    <video src="PROJECT_VIDEO" class="w-full h-full object-cover" autoplay muted loop></video>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="project-section">
+                <h2 class="text-2xl font-bold mb-4">Key Features</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="feature-card">
+                        <h3 class="text-xl font-semibold mb-2">Feature 1</h3>
+                        <p class="text-slate-300">Detailed description of the first key feature of the project.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3 class="text-xl font-semibold mb-2">Feature 2</h3>
+                        <p class="text-slate-300">Detailed description of the second key feature of the project.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3 class="text-xl font-semibold mb-2">Feature 3</h3>
+                        <p class="text-slate-300">Detailed description of the third key feature of the project.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3 class="text-xl font-semibold mb-2">Feature 4</h3>
+                        <p class="text-slate-300">Detailed description of the fourth key feature of the project.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Details -->
+            <div class="project-section">
+                <h2 class="text-2xl font-bold mb-4">Technical Details</h2>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Architecture</h3>
+                        <p class="text-slate-300 mb-4">Description of the project's architecture and technical stack.</p>
+                        <div class="code-block">
+                            <pre><code>// Example code snippet
+function example() {
+    console.log("Hello World");
+}</code></pre>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Key Technologies</h3>
+                        <ul class="list-disc list-inside text-slate-300 space-y-2">
+                            <li>Technology 1 - Description of how it's used</li>
+                            <li>Technology 2 - Description of how it's used</li>
+                            <li>Technology 3 - Description of how it's used</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Development Timeline -->
+            <div class="project-section">
+                <h2 class="text-2xl font-bold mb-4">Development Timeline</h2>
+                <div class="space-y-6">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <h3 class="text-xl font-semibold">Phase 1</h3>
+                        <p class="text-slate-300">Description of the first phase of development</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <h3 class="text-xl font-semibold">Phase 2</h3>
+                        <p class="text-slate-300">Description of the second phase of development</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <h3 class="text-xl font-semibold">Phase 3</h3>
+                        <p class="text-slate-300">Description of the third phase of development</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenges & Solutions -->
+            <div class="project-section">
+                <h2 class="text-2xl font-bold mb-4">Challenges & Solutions</h2>
+                <div class="space-y-6">
+                    <div class="feature-card">
+                        <h3 class="text-xl font-semibold mb-2">Challenge 1</h3>
+                        <p class="text-slate-300">Description of the challenge faced during development</p>
+                        <div class="mt-4">
+                            <h4 class="font-semibold mb-2">Solution:</h4>
+                            <p class="text-slate-300">Description of how the challenge was overcome</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <h3 class="text-xl font-semibold mb-2">Challenge 2</h3>
+                        <p class="text-slate-300">Description of another challenge faced during development</p>
+                        <div class="mt-4">
+                            <h4 class="font-semibold mb-2">Solution:</h4>
+                            <p class="text-slate-300">Description of how this challenge was overcome</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Future Improvements -->
+            <div class="project-section">
+                <h2 class="text-2xl font-bold mb-4">Future Improvements</h2>
+                <ul class="list-disc list-inside text-slate-300 space-y-2">
+                    <li>Potential improvement 1</li>
+                    <li>Potential improvement 2</li>
+                    <li>Potential improvement 3</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="max-w-[80%] lg:max-w-[50%] mx-auto mt-14 text-center text-slate-400 fade-in">
+        <p>© 2024 Arnav Goyal. All rights reserved.</p>
+    </footer>
+</body>
+</html> 
