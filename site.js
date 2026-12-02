@@ -19,32 +19,32 @@ if (progress) {
   updateProgress();
 }
 
-if ('IntersectionObserver' in window && !motion.matches) {
-  const previews = document.querySelectorAll('.card-cover video');
-  const played = new WeakSet();
+if ('IntersectionObserver' in window) {
+  const previews = document.querySelectorAll('.demo-video');
   const playback = new IntersectionObserver(entries => {
     for (const { target, intersectionRatio } of entries) {
       if (intersectionRatio === 0) {
         target.pause();
-      } else if (intersectionRatio >= 0.65 && !played.has(target) && !motion.matches) {
-        played.add(target);
-        target.play().catch(() => { /* Native controls remain available. */ });
+      } else if (intersectionRatio >= 0.65) {
+        target.play().catch(() => {});
       }
     }
   }, { threshold: [0, 0.65] });
   for (const video of previews) playback.observe(video);
 
-  const observer = new IntersectionObserver((entries) => {
+  if (!motion.matches) {
+    const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
       target.classList.add('visible');
       observer.unobserve(target);
     }
-  });
+    });
 
-  for (const section of document.querySelectorAll('[data-reveal]')) {
-    if (section.getBoundingClientRect().top < window.innerHeight) continue;
-    section.classList.add('will-reveal');
-    observer.observe(section);
+    for (const section of document.querySelectorAll('[data-reveal]')) {
+      if (section.getBoundingClientRect().top < window.innerHeight) continue;
+      section.classList.add('will-reveal');
+      observer.observe(section);
+    }
   }
 }
