@@ -1,27 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume📃</title>
-    <link rel="icon" type="image/x-icon" href="fav.svg">
-    <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-    iframe, embed, object {
-        width: 100%;
-        height: 100vh;
-        border: none;  
-        display: block;
-        margin: 0;
-        padding: 0;
-    }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="View and download Arnav Goyal’s résumé.">
+  <title>Résumé | Arnav Goyal</title>
+  <link rel="icon" href="fav.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-    <iframe src="ArnavGoyal_Resume.pdf" width="100%" height="1080px" class="-top-96"></iframe>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Arnav Goyal, home">
+        <span class="mark" aria-hidden="true">AG</span>
+        <span class="brand-name">Arnav Goyal</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="blogs.html">Blog</a>
+        <a href="resume.html" aria-current="page">Résumé</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <header class="intro">
+      <p class="eyebrow">Career</p>
+      <h1>Résumé.</h1>
+      <p class="lead">View or download my résumé as a PDF.</p>
+      <div class="actions">
+        <a class="button primary" href="ArnavGoyal_Resume.pdf?v=494caaf5">Open PDF<span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="button" href="ArnavGoyal_Resume.pdf?v=494caaf5" download="ArnavGoyal_Resume.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+    <iframe class="pdf-frame surface" src="ArnavGoyal_Resume.pdf?v=494caaf5" title="Arnav Goyal’s résumé PDF"></iframe>
+  </main>
+  <footer class="site-footer shell">
+    <span>Arnav Goyal</span>
+    <div class="actions"><a href="https://github.com/DangerBillu">GitHub</a><a href="mailto:arnav.goyal0713@gmail.com">Email</a></div>
+  </footer>
 </body>
 </html>

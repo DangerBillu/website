@@ -1,99 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - Arnav's Portfolio</title>
-    <link rel="stylesheet" href="output.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="index.css">
-    <link rel="icon" type="image/x-icon" href="fav.svg">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideIn {
-            from { transform: translateX(-20px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        .fade-in {
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        .slide-in {
-            animation: slideIn 0.8s ease-out;
-        }
-
-        .hover-glow:hover {
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
-        }
-
-        .minimal-card {
-            background: rgba(17, 17, 17, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        .minimal-card:hover {
-            border-color: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-        }
-
-        .minimal-button {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .minimal-button:hover {
-            border-color: rgba(255, 255, 255, 0.4);
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .divider {
-            height: 1px;
-            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="Explore Arnav Goyal’s software, hackathon projects, and design prototypes.">
+  <title>Projects | Arnav Goyal</title>
+  <link rel="icon" href="fav.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
-<body class="bg-black text-white font-['Inter']">
-    <header class="fixed top-0 left-0 right-0 mx-auto w-full md:max-w-3/4 lg:w-2/4 h-[50px] flex justify-between items-center my-4 md:my-8 rounded-md backdrop-blur-md bg-gradient-to-r from-[#101010]/85 to-[#101010]/85 z-50 px-4 fade-in">
-        <nav class="text-white font-sans font-bold text-xl md:text-2xl hover-glow">arnav</nav>
-        <nav class="flex space-x-4 md:space-x-6">
-            <a href="/index" class="text-white font-sans font-medium text-sm md:text-lg hover-glow">home</a>
-            <a href="/blogs" class="text-white font-sans font-medium text-sm md:text-lg hover-glow">blog</a>
-        </nav>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Arnav Goyal, home">
+        <span class="mark" aria-hidden="true">AG</span>
+        <span class="brand-name">Arnav Goyal</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="blogs.html">Blog</a>
+        <a href="resume.html">Résumé</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <header class="intro">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Projects.</h1>
+      <p class="lead">Hackathon builds, design prototypes, and personal projects.</p>
     </header>
-
-    <main class="pt-24 w-full md:pt-32 px-4 md:px-0">
-        <div class="max-w-[80%] lg:max-w-[50%] mx-auto fade-in">
-            <div class="minimal-card p-8 mb-8">
-                <h1 class="text-3xl md:text-4xl font-light mb-4">Coming Soon</h1>
-                <div class="divider mb-4"></div>
-                <p class="text-slate-400 text-lg">
-                    The projects page is currently under development and will be available soon.
-                </p>
-            </div>
-            
-            <div class="minimal-card p-8 max-w-md mx-auto">
-                <p class="text-slate-400 mb-6">
-                    In the meantime, you can view all my projects, their codebases, and Figma presentations on the home page under the "Recent Projects" section.
-                </p>
-                <a href="/" class="minimal-button inline-flex items-center px-6 py-3 rounded-lg text-white font-medium slide-in">
-                    <span>View Projects on Home Page</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                </a>
-            </div>
+    <div class="grid">
+      <article class="card surface" id="catalyx" data-reveal>
+        <a class="card-cover" href="catalyx.html" aria-label="Catalyx case study"><img src="catalyx-preview.jpg" alt="Catalyx demo title card on a billboard" loading="lazy"></a>
+        <div class="card-body">
+          <p class="meta">Hackathon · HTML · Python</p>
+          <h2>Catalyx</h2>
+          <p>A web app that brings project management, team collaboration, and resource planning into one place for startup founders.</p>
+          <div class="actions"><a class="button" href="catalyx.html">Case study<span class="arrow" aria-hidden="true">↗</span></a> <a class="button" href="https://github.com/DangerBillu/Catalyx">GitHub<span class="arrow" aria-hidden="true">↗</span></a> <a class="button" href="https://www.figma.com/design/cL1eCWX5yiPZlOYiQxjIYK/Website">Figma<span class="arrow" aria-hidden="true">↗</span></a></div>
         </div>
-    </main>
-
-    <footer class="max-w-[80%] lg:max-w-[50%] mx-auto mt-14 text-center text-slate-400 fade-in">
-    </footer>
+      </article>
+      <article class="card surface violet" id="railenquish" data-reveal>
+        <a class="card-cover" href="railenquish.html" aria-label="Railenquish project demo"><img src="railenquish-preview.jpg" alt="Railenquish mobile app preview" loading="lazy"></a>
+        <div class="card-body">
+          <p class="meta">Hackathon · Mobile design</p>
+          <h2>Railenquish</h2>
+          <p>A mobile app concept to encourage more people to travel on Indian Railways.</p>
+          <div class="actions"><a class="button" href="railenquish.html">Project demo<span class="arrow" aria-hidden="true">↗</span></a> <a class="button" href="https://www.figma.com/design/4xjUnjItSmWQaj0kfAcurF/railEnquish">Figma<span class="arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card surface lime" id="vitalyx" data-reveal>
+        <div class="card-body">
+          <p class="meta">Hackathon · HTML · Python · Shell</p>
+          <h2>Vitalyx</h2>
+          <p>A paperless hospital workflow for patients and doctors.</p>
+          <div class="actions"><a class="button" href="https://github.com/DangerBillu/Vitalyx">GitHub<span class="arrow" aria-hidden="true">↗</span></a> <a class="button" href="https://www.figma.com/design/xYfLEpVxK3JpXcm221lcRi/website">Figma<span class="arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card surface violet" id="battleship" data-reveal>
+        <div class="card-body">
+          <p class="meta">Hackathon · HTML · JavaScript · Python</p>
+          <h2>Battleship</h2>
+          <p>An online take on the Battleship board game, with power-ups that change how a round plays.</p>
+          <div class="actions"><a class="button" href="https://github.com/DangerBillu/Battleship">GitHub<span class="arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card surface lime" id="nodey" data-reveal>
+        <div class="card-body">
+          <p class="meta">Personal project · Low-code</p>
+          <h2>Nodey</h2>
+          <p>A drag-and-drop tool for building LLM workflows and agents, and training AI models.</p>
+          <span class="status">Under construction</span>
+          <div class="actions"><a class="button" href="https://github.com/DangerBillu/Nodey">GitHub<span class="arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card surface" id="popsicle" data-reveal>
+        <div class="card-cover"><img src="popsicle.png" alt="Popsicle project artwork" loading="lazy" class="contain"></div>
+        <div class="card-body">
+          <p class="meta">Personal project · Generative design</p>
+          <h2>Popsicle</h2>
+          <p>An image editor that uses FLUX.1-schnell to generate mockups.</p>
+          <span class="status">Under construction</span>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer shell">
+    <span>Arnav Goyal</span>
+    <div class="actions"><a href="https://github.com/DangerBillu">GitHub</a><a href="mailto:arnav.goyal0713@gmail.com">Email</a></div>
+  </footer>
 </body>
-</html> 
+</html>

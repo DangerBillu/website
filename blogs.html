@@ -1,71 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arnav's Blog</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="icon" type="image/x-icon" href="fav.svg">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        .blog-entry:hover {
-            transform: translateX(10px);
-            transition: transform 0.3s ease;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="Arnav Goyal’s writing on tech, products, and the people who build them.">
+  <title>Blog | Arnav Goyal</title>
+  <link rel="icon" href="fav.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
-<body class="bg-black text-white font-['Inter']">
-    <!-- Header -->
-    <header class="fixed top-0 left-0 right-0 mx-auto w-full md:max-w-3/4 lg:w-2/4 h-[50px] flex justify-between items-center my-4 md:my-8 rounded-md backdrop-blur-md bg-gradient-to-r from-[#101010]/85 to-[#101010]/85 z-50 px-4">
-        <nav class="text-white font-sans font-bold text-xl md:text-2xl"><a href = "/index">arnav</a></nav>
-        <nav class="flex space-x-4 md:space-x-6">
-            <a href="/blogs" class="text-white font-sans font-medium text-sm md:text-lg">blog</a>
-            <a href="/projects" class="text-white font-sans font-medium text-sm md:text-lg">projects</a>
-        </nav>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Arnav Goyal, home">
+        <span class="mark" aria-hidden="true">AG</span>
+        <span class="brand-name">Arnav Goyal</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="blogs.html" aria-current="page">Blog</a>
+        <a href="resume.html">Résumé</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <header class="intro">
+      <p class="eyebrow">Writing</p>
+      <h1>Blog.</h1>
+      <p class="lead">Notes on technology, product decisions, and the stories behind them.</p>
     </header>
-
-    <main class="pt-24 w-full md:pt-32 px-4 md:px-0 max-w-[80%] lg:max-w-[50%] mx-auto">
-        <!-- 2025 Section -->
-        <section class="mb-16">
-            <h2 class="text-white text-4xl md:text-5xl font-bold mb-8">2025</h2>
-            <div class="space-y-6">
-                <div class="blog-entry">
-                    <!-- <a href="/blogs/Job" class="block p-6 rounded-lg hover:bg-[#202020]/20 transition-colors">
-                        <h3 class="text-white text-xl font-medium">Will AI Take My Job?</h3>
-                        <p class="text-slate-400 mt-2">Why AI is more like a fancy toolbelt than a job thief</p>
-                        <span class="text-sm text-slate-500 mt-2 block">coming soon...</span>
-                    </a> -->
-                </div><div class="space-y-6">
-                <div class="blog-entry">
-                    <a href="/blogs/Sticky Money.html" class="block p-6 rounded-lg hover:bg-[#202020]/20 transition-colors">
-                        <h3 class="text-white text-xl font-medium">Sticky Money</h3>
-                        <p class="text-slate-400 mt-2">The Sweetest Con of the Year</p>
-                        <span class="text-sm text-slate-500 mt-2 block">28 Jan 2025</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2024 Section -->
-        <section class="mb-16">
-            <h2 class="text-white text-4xl md:text-5xl font-bold mb-8">2024</h2>
-                <div class="blog-entry">
-                    <a href="/blogs/Rabbit" class="block p-6 rounded-lg hover:bg-[#202020]/20 transition-colors">
-                        <h3 class="text-white text-xl font-medium">Rabbit R1 and Humane AI pin</h3>
-                        <p class="text-slate-400 mt-2">AI slapping Pipeline</p>
-                        <span class="text-sm text-slate-500 mt-2 block">24 Aug 2024</span>
-                    </a>
-                </div>
-
-                <div class="blog-entry">
-                    <a href="/blogs/Tim Cooked" class="block p-6 rounded-lg hover:bg-[#202020]/20 transition-colors">
-                        <h3 class="text-white text-xl font-medium">Tim Cooked</h3>
-                        <p class="text-slate-400 mt-2">How Cupertino Brainwashes the Tech World</p>
-                        <span class="text-sm text-slate-500 mt-2 block">10 Sep 2024</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
+    <div class="entries surface">
+      <a class="entry" href="blogs/Sticky%20Money.html">
+        <span><strong>Sticky Money</strong><small>The sweetest con of the year</small></span>
+        <time class="meta" datetime="2025-01-28">Jan 28, 2025</time>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="entry" href="blogs/Tim%20Cooked.html">
+        <span><strong>Tim Cooked</strong><small>How Cupertino brainwashes the tech world</small></span>
+        <time class="meta" datetime="2024-09-10">Sep 10, 2024</time>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="entry" href="blogs/Rabbit.html">
+        <span><strong>Rabbit R1 and Humane AI Pin</strong><small>A closer look at two hyped AI gadgets</small></span>
+        <time class="meta" datetime="2024-08-24">Aug 24, 2024</time>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="entry" href="blogs/Job.html">
+        <span><strong>Will AI Take My Job?</strong><small>Why AI is more like a fancy toolbelt than a job thief</small></span>
+        <span class="status">Under construction</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </main>
+  <footer class="site-footer shell">
+    <span>Arnav Goyal</span>
+    <div class="actions"><a href="https://github.com/DangerBillu">GitHub</a><a href="mailto:arnav.goyal0713@gmail.com">Email</a></div>
+  </footer>
 </body>
 </html>
